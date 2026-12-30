@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "seedara": {
-      "serverUrl": "https://seedara.ai/api/mcp"
+      "url": "https://seedara.ai/api/mcp",
+      "transport": "http"
     }
   }
 }
