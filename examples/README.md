@@ -5,9 +5,9 @@ Ready-to-copy configs for the Seedara MCP server (`https://seedara.ai/api/mcp`, 
 | Client | File | Where it goes |
 |---|---|---|
 | Claude (claude.ai, Claude app) | [claude/README.md](claude/README.md) | Customize → Connectors → Add custom connector |
-| ChatGPT | [chatgpt/README.md](chatgpt/README.md) | Settings → Developer mode, then Plugins → Create MCP App |
+| ChatGPT | [chatgpt/README.md](chatgpt/README.md) | Plugins → + → Add custom MCP server |
 | Claude Code | [claude-code/install.sh](claude-code/install.sh) | Run in a terminal |
-| Cursor | [cursor/mcp.json](cursor/mcp.json) | `~/.cursor/mcp.json` or `.cursor/mcp.json` in a project |
+| Cursor / Grok Build | [cursor/mcp.json](cursor/mcp.json) | `~/.cursor/mcp.json` or `.cursor/mcp.json` in a project |
 | VS Code | [vscode/.mcp.json](vscode/.mcp.json) | `.mcp.json` at the project root |
 | Windsurf / Devin | [windsurf-devin/mcp_config.json](windsurf-devin/mcp_config.json) | `~/.config/devin/mcp_config.json`, on Windows `%APPDATA%\devin\mcp_config.json` |
 | Codex | [codex/install.sh](codex/install.sh), [codex/config.toml](codex/config.toml) | Terminal, or `~/.codex/config.toml` |
