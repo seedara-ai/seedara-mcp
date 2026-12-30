@@ -1,10 +1,10 @@
 # ChatGPT
 
-ChatGPT adds MCP apps in its settings, not through a config file. Works on the ChatGPT website on paid plans.
+ChatGPT adds MCP servers on its website, not through a config file and not in the phone app. You don't need developer mode.
 
-1. On chatgpt.com open **Settings → Security and login** and turn on **Developer mode**. No such toggle? Go to step 2: some accounts already have it on.
-2. Open **Plugins** (chatgpt.com/plugins) and press **+ → Create app → Create MCP App**.
-3. Name: `Seedara`, URL: `https://seedara.ai/api/mcp`, authentication: **OAuth**. Create the app, sign in to Seedara and press **Allow**.
-4. In a new chat press **+** and pick Seedara.
+1. On the ChatGPT website open **Plugins** (chatgpt.com/plugins) and press **+ → Add custom MCP server**.
+2. Name: `Seedara`, under **Connection** paste `https://seedara.ai/api/mcp`, authentication: **OAuth**. Tick **I understand and want to continue** and press **Create as a plugin**.
+3. Install the plugin you just made. When the Seedara window opens, sign in and press **Allow**.
+4. In a new chat type `@` and pick Seedara.
 
-On Business and Enterprise an admin turns developer mode on first. The connection can take 5–10 minutes to appear.
+Not every plan has it: on Business an owner or admin adds it, on Enterprise and Edu you need an admin's permission. The connection can take 5–10 minutes to appear.
