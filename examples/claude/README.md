@@ -3,7 +3,7 @@
 Claude adds remote MCP servers in the app, not through a config file.
 
 1. Open claude.ai or the Claude app → **Customize → Connectors**.
-2. Press **+ → Add custom connector**, name it `Seedara`, paste `https://seedara.ai/api/mcp` and press **Add**.
+2. Press **Add → Add custom connector**, paste `https://seedara.ai/api/mcp` and press **Continue**. Check the name (if it's empty, type `Seedara`) and press **Add**.
 3. Press **Connect** next to Seedara. The Seedara window opens: sign in and press **Allow**.
 4. In a chat press **+ → Connectors** and turn Seedara on.
 
