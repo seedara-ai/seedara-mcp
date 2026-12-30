@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>AI video, image and audio generation inside your AI agent.</b><br>
-  One remote MCP server · 140+ models · the price before every run · no API keys
+  One remote MCP server · 130+ image, video and audio models · the price before every run · no API keys
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ Auth:        OAuth (sign in to Seedara and press "Allow")
 
 - [Who it's for](#who-its-for)
 - [How it works](#how-it-works)
-- [Connect your agent](#connect-your-agent) — Claude, ChatGPT, Claude Code, Cursor, VS Code, Windsurf / Devin, Codex, Antigravity / Gemini CLI, other clients
+- [Connect your agent](#connect-your-agent) — Claude, ChatGPT, Claude Code, Cursor / Grok Build, VS Code, Windsurf / Devin, Codex, Antigravity / Gemini CLI, other clients
 - [Tools](#tools)
 - [Try asking](#try-asking)
 - [Models](#models)
@@ -64,7 +64,7 @@ Auth:        OAuth (sign in to Seedara and press "Allow")
   <img src="docs/images/how-it-works.png" alt="Your agent (Claude, ChatGPT, Claude Code, Cursor, VS Code, Windsurf / Devin, Codex, Antigravity / Gemini CLI) connects to Seedara MCP, which reaches models from Runway, Black Forest Labs, Lightricks, Midjourney, HeyGen, VEED, Topaz Labs, ElevenLabs and others" width="720">
 </p>
 
-1. **Copy the URL.** One URL for every agent: `https://seedara.ai/api/mcp`. No keys, no passwords.
+1. **Copy the URL.** One URL for every agent: `https://seedara.ai/api/mcp`. No keys, no passwords. It has to be this one: the page address `seedara.ai/mcp` won't work.
 2. **Add it to your agent.** The exact steps for each app are below.
 3. **Sign in and allow.** The agent opens a Seedara window: sign in and press **Allow**.
 
@@ -78,7 +78,7 @@ Menu items are named as in each app. Ready-made config files are in [`examples/`
 <summary><b>Claude</b> (claude.ai or the Claude app)</summary>
 
 1. Open claude.ai or the Claude app → **Customize → Connectors**.
-2. Press **+ → Add custom connector**, name it `Seedara`, paste the server URL and press **Add**.
+2. Press **Add → Add custom connector**, paste the server URL and press **Continue**. Check the name (if it's empty, type `Seedara`) and press **Add**.
 3. Press **Connect** next to Seedara. The Seedara window opens: sign in and press **Allow**.
 4. In a chat press **+ → Connectors** and turn Seedara on.
 
@@ -91,12 +91,12 @@ Server URL: `https://seedara.ai/api/mcp`
 <details>
 <summary><b>ChatGPT</b></summary>
 
-1. On chatgpt.com open **Settings → Security and login** and turn on **Developer mode**. No such toggle? Go to step 2: some accounts already have it on.
-2. Open **Plugins** (chatgpt.com/plugins) and press **+ → Create app → Create MCP App**.
-3. Name: `Seedara`, URL: the server URL, authentication: **OAuth**. Create the app, sign in to Seedara and press **Allow**.
-4. In a new chat press **+** and pick Seedara.
+1. On the ChatGPT website open **Plugins** (chatgpt.com/plugins) and press **+ → Add custom MCP server**. You don't need developer mode.
+2. Name: `Seedara`, under **Connection** paste the server URL, authentication: **OAuth**. Tick **I understand and want to continue** and press **Create as a plugin**.
+3. Install the plugin you just made. When the Seedara window opens, sign in and press **Allow**.
+4. In a new chat type `@` and pick Seedara.
 
-Works on the ChatGPT website on paid plans. On Business and Enterprise an admin turns developer mode on first.
+You can add the server only on the ChatGPT website, not in the phone app. Not every plan has it: on Business an owner or admin adds it, on Enterprise and Edu you need an admin's permission.
 
 Server URL: `https://seedara.ai/api/mcp`
 
@@ -119,9 +119,9 @@ Example: [`examples/claude-code/install.sh`](examples/claude-code/install.sh)
 </details>
 
 <details>
-<summary><b>Cursor</b></summary>
+<summary><b>Cursor / Grok Build</b></summary>
 
-1. On [seedara.ai/mcp](https://seedara.ai/mcp) press **Install in one click** in the Cursor tab. Cursor asks whether to add the server.
+1. Since 30 November 2026 Cursor is called Grok Build; its settings are the same. On [seedara.ai/mcp](https://seedara.ai/mcp) press **Install in one click** in the Cursor / Grok Build tab. The app asks whether to add the server.
 2. Or paste the config into `~/.cursor/mcp.json` (per project: `.cursor/mcp.json`):
 
    ```json
@@ -134,7 +134,7 @@ Example: [`examples/claude-code/install.sh`](examples/claude-code/install.sh)
    }
    ```
 
-3. Turn `seedara` on in **Customize** in the sidebar and sign in to Seedara when Cursor opens the sign-in window.
+3. Turn `seedara` on in **Customize** in the sidebar and sign in to Seedara when the sign-in window opens.
 4. Not connecting? **Output** (`Ctrl+Shift+U`) → **MCP Logs** shows the reason.
 
 Example: [`examples/cursor/mcp.json`](examples/cursor/mcp.json)
@@ -167,20 +167,27 @@ Example: [`examples/vscode/.mcp.json`](examples/vscode/.mcp.json)
 <details>
 <summary><b>Windsurf / Devin</b></summary>
 
-1. Windsurf is now called Devin Desktop. In the Cascade panel press **… → Open MCP config file**.
-2. Add `seedara` to `mcp_config.json` and save. The file is in `~/.config/devin/`, on Windows in `%APPDATA%\devin\`.
+1. Windsurf is now called Devin Desktop. Run both commands in a terminal: the first adds Seedara, the second opens the sign-in window.
+
+   ```bash
+   devin mcp add -s user seedara https://seedara.ai/api/mcp
+   devin mcp login seedara
+   ```
+
+2. Or paste the config into `mcp_config.json`. The file is in `~/.config/devin/`, on Windows in `%APPDATA%\devin\`.
 
    ```json
    {
      "mcpServers": {
        "seedara": {
-         "serverUrl": "https://seedara.ai/api/mcp"
+         "url": "https://seedara.ai/api/mcp",
+         "transport": "http"
        }
      }
    }
    ```
 
-3. Turn `seedara` on with its toggle in the **… → MCPs** menu. On the first call, sign in to Seedara and allow access.
+3. In Devin Desktop open **Customize → MCPs → This computer**: `seedara` should be on. If it says **Needs authentication**, sign in to Seedara and allow access.
 
 Example: [`examples/windsurf-devin/mcp_config.json`](examples/windsurf-devin/mcp_config.json)
 
@@ -189,22 +196,29 @@ Example: [`examples/windsurf-devin/mcp_config.json`](examples/windsurf-devin/mcp
 <details>
 <summary><b>Codex</b></summary>
 
-1. In a terminal, add the server and sign in. The Seedara window opens:
+1. Run the command in a terminal. The Seedara window opens by itself:
 
    ```bash
    codex mcp add seedara --url https://seedara.ai/api/mcp
+   ```
+
+   Codex waits 5 minutes for you to sign in, so if you're new, create your account at [seedara.ai](https://seedara.ai) first.
+
+2. Ran out of time, or no window opened? Run this one. No browser on that computer? Add `--no-browser` to it.
+
+   ```bash
    codex mcp login seedara
    ```
 
-   Or add it to `~/.codex/config.toml`:
+3. Or add the server to `~/.codex/config.toml`:
 
    ```toml
    [mcp_servers.seedara]
    url = "https://seedara.ai/api/mcp"
    ```
 
-2. In the ChatGPT desktop app: **Settings → MCP servers → Add server**, type **Streamable HTTP**, the server URL. Save, press **Restart**, then **Authenticate**.
-3. In the Codex IDE extension: **gear → MCP servers → Add server**, then **Restart extension**.
+4. In the ChatGPT desktop app: **Settings → MCP servers → Add server**, type **Streamable HTTP**, the server URL. Save, press **Restart**, then **Authenticate**.
+5. In the Codex IDE extension: **gear → MCP servers → Add server**, then **Restart extension**.
 
 Examples: [`examples/codex/`](examples/codex/)
 
@@ -213,7 +227,17 @@ Examples: [`examples/codex/`](examples/codex/)
 <details>
 <summary><b>Antigravity / Gemini CLI</b></summary>
 
-1. Since 18 June 2026 Gemini CLI has been replaced by Antigravity for free accounts. In Antigravity add `seedara` to `~/.gemini/config/mcp_config.json` or via `/mcp` in the CLI:
+1. Update Antigravity first (in a terminal: `agy update`). Older versions never open the sign-in window.
+2. In the app: **Plugins → Installed → MCP Servers → + → + Custom**. Paste the server URL, press **Continue**, then **Add**, then **Authenticate** next to `seedara`.
+3. Sign in to Seedara, copy the code from the browser, paste it into Antigravity and press **Submit**.
+4. No **MCP Servers** there? In **Settings → General → Interface Layout** pick **Software Engineering**.
+5. In Antigravity CLI: run the command, then `/mcp` → `seedara` → **Authenticate**.
+
+   ```bash
+   agy mcp add seedara https://seedara.ai/api/mcp
+   ```
+
+   Or add it to `~/.gemini/config/mcp_config.json`:
 
    ```json
    {
@@ -225,8 +249,7 @@ Examples: [`examples/codex/`](examples/codex/)
    }
    ```
 
-2. Open agent settings (`Ctrl+,`) → **Customizations → Authenticate** next to `seedara`. Sign in to Seedara, paste the code from the browser and press **Submit**.
-3. In Gemini CLI: run the command in a terminal, then `/mcp auth seedara`:
+6. In Gemini CLI (replaced by Antigravity for free accounts since 18 June 2026): run the command in a terminal, then `/mcp auth seedara`.
 
    ```bash
    gemini mcp add --transport http -s user seedara https://seedara.ai/api/mcp
@@ -259,7 +282,7 @@ Example: [`examples/mcp-remote/mcp.json`](examples/mcp-remote/mcp.json)
 
 ## Tools
 
-Nine tools — the same ones the website runs on: moderation, limits and prices are identical. Set a price limit, or pay from your team's pool.
+Ten tools — the same ones the website runs on: moderation, limits and prices are identical. Set a price limit, or pay from your team's pool.
 
 | Group | Tool | What it does |
 |---|---|---|
@@ -269,7 +292,8 @@ Nine tools — the same ones the website runs on: moderation, limits and prices 
 | Choose and price | `get_model` | A model's settings: formats, duration, quality |
 | Choose and price | `get_price` | The exact price before the run |
 | Choose and price | `get_balance` | How many credits are left |
-| Yours | `upload_file` | Your own photo, video or recording — by link or as a file |
+| Yours | `list_uploads` | Files you uploaded on the site: how the agent gets a photo from your phone |
+| Yours | `upload_file` | Your photo, video or recording from a public link |
 | Yours | `list_elements` | Your characters, locations, products and voices — the same hero in every shot |
 | Yours | `list_generations` | Your latest work with links |
 
@@ -282,7 +306,7 @@ Claude:  seedara · generate(model: "nano-banana-2-new",
                            params: {"size": "16:9"})
          Done — nano-banana-2-new (image).
          Result: https://seedara.ai/api/files/…
-         Charged: … credits.
+         Charged: … credits from the personal wallet.
 ```
 
 Images come back in the chat. Video and music take from a minute to a few: the agent gets a generation id and checks `get_generation` later by itself, or you ask it to.
@@ -293,7 +317,7 @@ Copy and paste into your agent:
 
 | Type | Prompt |
 |---|---|
-| Image | «Remove the background from this photo with Seedara and make it white, for no more than 20 credits: https://example.com/photo.jpg» |
+| Image | «Remove the background from this photo with Seedara and make it white, for no more than 20 credits: https://seedara.ai/studio/camera/waist.webp» |
 | Image | «Make three cover options in Seedara for a morning-coffee video, 16:9. Tell me the price first.» |
 | Video | «Which Seedara models make video with sound? Compare their price for 5 seconds.» |
 | Video | «Animate the latest picture in my Seedara library: slow push-in, 5 seconds.» |
@@ -302,14 +326,14 @@ Copy and paste into your agent:
 
 ## Models
 
-Seedara has 140+ models from 19+ developers. Over MCP your agent gets the image, video and audio models; text models (GPT, Claude, Gemini and others) stay in the Seedara chat, because your agent already has a language model of its own.
+Seedara has 160+ models from 20+ developers. Over MCP your agent gets the 130+ that make images, video and audio; text models (GPT, Claude, Gemini and others) stay in the Seedara chat, because your agent already has a language model of its own.
 
 A selection from the [model catalogue](https://seedara.ai/models):
 
 | Type | Developers and models |
 |---|---|
-| **Video** | Google Veo 3.1 (Fast, Lite) · Kuaishou Kling 4.0, Kling 3.0, Kling 2.6, Kling Avatar 2 · ByteDance Seedance 2.5, Seedance 2.0, OmniHuman 1.5 · MiniMax Hailuo 2.3 · Alibaba Wan 3.0 · Runway Gen-4.5, Aleph 2, Act-Two · xAI Grok Imagine · Black Forest Labs Flux 3 Video · HeyGen Avatar IV · VEED Fabric 1.0 · Topaz Video Upscale · ElevenLabs Dubbing V2 |
-| **Image** | OpenAI GPT Image 2.5, GPT Image 2 · Google Nano Banana Pro, Nano Banana 2 · ByteDance Seedream 5 · Black Forest Labs Flux 2, Flux Kontext · Midjourney V7 · xAI Grok Imagine Image 2.0 · Alibaba Wan 2.7 Image · Kling 3.0 Omni Image, Kling Virtual Try-On · Ideogram 3.0 · Recraft V4.1 (incl. vector), Remove Background · Runway Gen-4 Image · Topaz Enhance, Sharpen, Denoise |
+| **Video** | Google Veo 3.1 (Fast, Lite) · Kuaishou Kling 4.0, Kling 3.0, Kling 2.6, Kling Avatar 2 · ByteDance Seedance 2.6, Seedance 2.5, Seedance 2.0, OmniHuman 1.5 · MiniMax H3, Hailuo 2.3 · Alibaba Wan 3.0 · Runway Gen-4.5, Aleph 2, Act-Two · xAI Grok Imagine · Black Forest Labs Flux 3 Video · Meta Muse Video 2 · HeyGen Avatar IV · VEED Fabric 1.0 · Topaz Video Upscale · ElevenLabs Dubbing V2 |
+| **Image** | OpenAI GPT Image 2.6, GPT Image 2 · Google Nano Banana 3, Nano Banana Pro, Nano Banana 2 · ByteDance Seedream 5.5, Seedream 5.0 Pro · Black Forest Labs FLUX 3.1 Image, Flux 2, Flux Kontext · Midjourney V7 · xAI Grok Imagine Image 2.0 · Alibaba Wan 2.7 Image · Kling 3.0 Omni Image, Kling Virtual Try-On · Ideogram 4.6, Ideogram 3.0 · Recraft V4.1 (incl. vector) · Meta Muse Image 2 · Runway Gen-4 Image · Topaz Enhance, Sharpen, Denoise |
 | **Audio** | ElevenLabs V3, Multilingual v2, Dialogue, Music, Speech to Text · Suno Music, Extend, Lyrics, Split vocals · Google Gemini 3.8 Flash TTS · MiniMax Speech 2.8, Voice Clone, Voice Design · OpenAI Whisper Large V3 Turbo · Kling Video to Audio, Text to Audio |
 
 The catalogue changes as new models arrive; ask your agent `list_models` for the current list with prices.
@@ -321,7 +345,7 @@ The catalogue changes as new models arrive; ask your agent `list_models` for the
 ## Pricing
 
 - **Connecting is free.** A generation through an agent costs what it costs on the site. A failed one is refunded.
-- **Free plan:** 100 credits every 30 days for images, audio and text. No video on the Free plan.
+- **Free plan:** 100 credits every 30 days for images, audio and text, plus one free 5-second video. You make it on the website, not through an agent.
 - **Paid plans:** Starter $19, Plus $59 and Ultra $129 a month (2,000 / 6,500 / 15,000 credits); 30% off with yearly billing. Video models start from the Starter plan.
 - **Teams:** a shared balance, roles and spend per person, from 3 seats.
 
@@ -333,13 +357,13 @@ The agent signs in with your Seedara account through OAuth.
 
 | It will be able to | It won't be able to |
 |---|---|
-| Make images, video and audio on your credits | Pay or top up |
-| See prices and your balance | See your password, e-mail or payment methods |
-| See your generations | Change account settings |
+| Make images, video and audio on your credits and, if you're in a team, on credits from its pool | Pay or top up |
+| See prices, your balance, your teams and how much you can spend in them | See your password, e-mail or payment methods |
+| See your generations, uploads and elements | Change account settings |
 
-- **Credits as on the site.** A generation through an agent costs what it costs on the site. A failed one is refunded.
+- **Credits as on the site.** A generation through an agent costs what it costs on the site. A failed one is refunded. The wallet chosen in the profile menu pays, yours or the team's, unless you name another one to the agent.
 - **No keys or passwords.** You sign in with your Seedara account. The agent never sees your password, e-mail or payment methods.
-- **Only what's yours.** The agent sees models, prices, your balance, your generations, elements and uploads — nothing else. It cannot pay or change sign-in or account settings.
+- **Only what's yours.** The agent sees models, prices, your balance, your teams and the credits you can use in them, your generations, elements and uploads — nothing else. It cannot pay or change sign-in or account settings.
 - **Disconnect in one click.** On [seedara.ai/mcp](https://seedara.ai/mcp) under **Your connections**. Changing your password or **Sign out everywhere** disconnects every agent at once.
 
 ## FAQ
@@ -353,7 +377,7 @@ Not by itself: Claude writes text and code. With Seedara connected over MCP, Cla
 <details>
 <summary><b>Can Claude generate videos?</b></summary>
 
-Yes, through Seedara. Ask in the chat, and Claude starts a video with a model such as Kling, Veo or Seedance, tells you the price first and brings the clip back when it's ready. Video models start from the Starter plan; the Free plan has no video.
+Yes, through Seedara. Ask in the chat, and Claude starts a video with a model such as Kling, Veo or Seedance, tells you the price first and brings the clip back when it's ready. Video models start from the Starter plan; the one free clip is made on the site, not through an agent.
 </details>
 
 <details>
@@ -395,14 +419,16 @@ That's normal: video and music take from a minute to a few. The agent checks the
 <details>
 <summary><b>Can I give the agent my own picture?</b></summary>
 
-Yes. Give the agent a link to your photo, video or recording, or the file itself — it uploads it to Seedara (free) and it also shows up in your Library under Uploads. Your earlier generations work too.
+Yes. The easiest way is to upload it at [seedara.ai/library/uploads](https://seedara.ai/library/uploads) (it's free) and tell the agent: "take the latest photo from my Seedara uploads". A public link to a photo, video or recording works too. A file attached right in a Claude or ChatGPT chat doesn't reach Seedara. Your earlier generations work as well.
 </details>
 
 ## Not connecting?
 
 - **The agent doesn't see Seedara after connecting.** Give it a few minutes: in some agents, Claude and ChatGPT especially, the connection appears after 5–10 minutes. Then check that Seedara is turned on in the chat and start a new chat.
 - **The sign-in window never opened.** Remove Seedara from the agent and add it again.
-- **Cursor:** **Output** (`Ctrl+Shift+U`) → **MCP Logs** shows the reason.
+- **Codex:** it waits 5 minutes for you to sign in. Too late? Run `codex mcp login seedara`.
+- **Antigravity:** update it (`agy update`): older versions never open the sign-in window.
+- **Cursor / Grok Build:** **Output** (`Ctrl+Shift+U`) → **MCP Logs** shows the reason.
 - **Your agent only runs local servers:** use the [`mcp-remote`](#connect-your-agent) config under *Other clients*.
 - **Still stuck?** [Open an issue](https://github.com/seedara-ai/seedara-mcp/issues/new/choose) or write to support@seedara.ai.
 
